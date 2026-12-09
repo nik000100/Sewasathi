@@ -31,9 +31,4 @@ sewasathi/
         ├── schedule.py      Schedule / My Bookings
         └── profile.py       Profile + Edit Profile
 
-
-| edit a screen's layout                  | the matching file in `screens/`     |
-| add a new page to the sidebar           | `data/constants.py` + `screens/dashboard.py` (`PAGES`) |
-
-## Next steps
 Real database (SQLite), password hashing, OTP login, profile photo upload, chat, reviews.
