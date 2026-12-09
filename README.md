@@ -3,6 +3,20 @@
 Desktop frontend prototype for a home-services marketplace (clients ↔ handymen),
 built with **Python + CustomTkinter**.
 
+## Run it
+
+```bash
+pip install -r requirements.txt
+python main.py
+```
+
+Demo accounts
+
+| Role     | Phone      | Password  |
+|----------|------------|-----------|
+| Client   | 9800000001 | client123 |
+| Handyman | 9810072526 | handy123  |
+
 ## Project structure
 
 ```
@@ -30,5 +44,32 @@ sewasathi/
     └── shared/              used by both roles
         ├── schedule.py      Schedule / My Bookings
         └── profile.py       Profile + Edit Profile
+```
 
+### The 12 screens
 
+| Screen   | Client side                    | Handyman side                |
+|----------|--------------------------------|------------------------------|
+| Login    | `auth/login.py` (Client entry) | `auth/login.py` (Handyman entry) |
+| Sign Up  | `auth/signup.py` (role="client")  | `auth/signup.py` (role="handyman") |
+| Home     | `client/home.py`               | `handyman/home.py`           |
+| Services | `client/services.py`           | `handyman/jobs.py`           |
+| Schedule | `shared/schedule.py`           | `shared/schedule.py`         |
+| Profile  | `shared/profile.py`            | `shared/profile.py`          |
+
+Login is one screen with two "Create account" buttons; Schedule and Profile are
+written once and adapt automatically to the logged-in role.
+
+## Where do I change things?
+
+| I want to…                              | Edit this file                      |
+|-----------------------------------------|-------------------------------------|
+| change colours / fonts                  | `ui/theme.py`                       |
+| add a new service type                  | `data/constants.py`                 |
+| change demo data                        | `data/seed.py`                      |
+| connect a real database                 | `data/store.py` (screens only call it) |
+| edit a screen's layout                  | the matching file in `screens/`     |
+| add a new page to the sidebar           | `data/constants.py` + `screens/dashboard.py` (`PAGES`) |
+
+## Next steps
+Real database (SQLite), password hashing, OTP login, profile photo upload, chat, reviews.
